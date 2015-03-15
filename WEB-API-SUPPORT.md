@@ -1,4 +1,3 @@
-## INTRODUCTION
 BeanShellApiHandler provides support for RESTful APIs. The main principle is to keep it simple and fluent.
 
 ## HTTP METHODS

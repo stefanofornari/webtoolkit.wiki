@@ -1,4 +1,4 @@
-BeanShellApiHandler in the ste.web.api package provides support for RESTful APIs. The main principle is to keep it simple and fluent.
+**BeanShellApiHandler** in the **ste.web.api** package provides support for RESTful APIs. The main principle is to keep it simple and fluent.
 
 ## HTTP METHODS
 With the principle of keep it simple, all APIs shall be invoked with POST HTTP actions only. Reasons:

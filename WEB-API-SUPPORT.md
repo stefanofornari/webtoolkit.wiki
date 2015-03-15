@@ -11,7 +11,7 @@ With the principle of keep it simple, all APIs shall be invoked with POST HTTP a
 ## API
 The structure of the API is as follows:
 
-`/api/<action>/<dataset>/<resource>`
+`/api/<action>/<dataset>[/<resource>`]
 
 ## EXAMPLES
 

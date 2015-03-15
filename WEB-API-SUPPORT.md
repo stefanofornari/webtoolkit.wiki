@@ -11,7 +11,7 @@ With the principle of keep it simple, all APIs shall be invoked with POST HTTP a
 ## API
 The structure of the API is as follows:
 
-`/api/<action>/<handler>/<resource>`
+`/api/<action>/<dataset>/<resource>`
 
 ## EXAMPLES
 
@@ -24,9 +24,9 @@ The structure of the API is as follows:
 `/api/store-if-empty/metadata/10/exif/creation-date`
 
 ## BeanShellApiHandler
-BeanShellApiHandler splits the URL in the components <action>, <handler>, <resource>; handler is used to lookup the beanshell script, which will be:
+BeanShellApiHandler splits the URL in the components <action>, <dataset>, <resource>; dataset is used to lookup the beanshell script, which will be:
 
-`<webroot>/<handler>/<handler>.bsh`
+`<webroot>/<dataset>/<dataset>.bsh`
 
 <command> is passed to the bean shell script in the script variable ACTION (as a String);
 <resource> is passed to the bean shell script in the script variable RESOURCE (as RResource object)

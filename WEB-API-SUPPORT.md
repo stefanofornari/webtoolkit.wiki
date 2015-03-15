@@ -28,5 +28,5 @@ BeanShellApiHandler splits the URL in the components <action>, <dataset>, <resou
 
 `<webroot>/<dataset>/<dataset>.bsh`
 
-<command> is passed to the bean shell script in the script variable ACTION (as a String);
-<resource> is passed to the bean shell script in the script variable RESOURCE (as RResource object)
+<command> is passed to the bean shell script in the script variable `action` (as a String);
+<resource> is passed to the bean shell script in the script variable `resource` (as RResource object)

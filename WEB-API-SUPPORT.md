@@ -1,5 +1,5 @@
 ## INTRODUCTION
-The BeanShellApiHandler provides support for RESTful APIs. The main principle is to keep it simple and fluent.
+BeanShellApiHandler provides support for RESTful APIs. The main principle is to keep it simple and fluent.
 
 ## HTTP METHODS
 With the principle of keep it simple, all APIs shall be invoked with POST HTTP actions only. Reasons:
@@ -12,6 +12,22 @@ With the principle of keep it simple, all APIs shall be invoked with POST HTTP a
 ## API
 The structure of the API is as follows:
 
-`/api/<command>/<handler>/<resource>`
+`/api/<action>/<handler>/<resource>`
 
-for example:
+## EXAMPLES
+
+`/api/get/profiles/my`
+`/api/get/profiles/10`
+`/api/save/profiles/my`
+`/api/save/profiles/10`
+`/api/save/profiles/10/address`
+`/api/delete/pictures/111`
+`/api/store-if-empty/metadata/10/exif/creation-date`
+
+## BeanShellApiHandler
+BeanShellApiHandler splits the URL in the components <action>, <handler>, <resource>; handler is used to lookup the beanshell script, which will be:
+
+`<webroot>/<handler>/<handler>.bsh`
+
+<command> is passed to the bean shell script in the script variable ACTION (as a String);
+<resource> is passed to the bean shell script in the script variable RESOURCE (as RResource object)

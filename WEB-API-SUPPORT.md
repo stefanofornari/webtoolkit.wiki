@@ -34,7 +34,7 @@ The return value shall be stored in a beanshell variable with the same name of t
 
 ### EXAMPLE
 
-**/api/[SAVE|LOAD]/items/<n>**
+**/api/[SAVE|LOAD]/items/&lt;n&gt;**
 ***
 
     set = rrequest.resource[0];

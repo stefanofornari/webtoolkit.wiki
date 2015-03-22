@@ -28,5 +28,22 @@ BeanShellApiHandler splits the URL in the components <action>, and <resource>; t
 
 `<webroot>/<resource[0]>.bsh`
 
-<command> is passed to the bean shell script in the script variable `action` (as a String);
-<resource> is passed to the bean shell script in the script variable `resource` (as RResource object); this also contains the JSON object passed in the request (if any).
+Action and resrource are passed to the bean shell script in the script variable `rrequest` (as RRequest object); this also contains the JSON object passed in the request (if any).
+
+The return value shall be stored in a beanshell variable with the same name of the handler.
+
+### EXAMPLE
+
+// request: /api/[SAVE|LOAD]/items/<n>
+
+set = rrequest.resource[0];
+id = rrequest.resource[1];
+
+if ("SAVE".equals(rrequest.action)) {
+    store(id, rrequest.body);
+} else if ("LOAD".equals(rrequest.action)) {
+    item = load(id);
+}
+
+items = new JSONObject("{ 'rc': '200' }");
+items.add("item", item);

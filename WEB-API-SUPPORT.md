@@ -11,30 +11,30 @@ With the principle of keep it simple, all APIs shall be invoked with POST HTTP a
 ## API
 The structure of the API is as follows:
 
-`/api/<action>/<resource>`
+`/api/<application><action>/<resource>`
 
 ## EXAMPLES
 
-`/api/get/profiles/my`
-`/api/get/profiles/10`
-`/api/save/profiles/my`
-`/api/save/profiles/10`
-`/api/save/profiles/10/address`
-`/api/delete/pictures/111`
-`/api/store-if-empty/metadata/10/exif/creation-date`
+`/api/ab/get/contacts/my`
+`/api/ab/get/contatcs/10`
+`/api/ab/save/contatcs/my`
+`/api/ab/save/contatcs/10`
+`/api/ab/save/contatcs/10/address`
+`/api/slideshow/pictures/111`
+`/api/slideshow/store-if-empty/metadata/10/exif/creation-date`
 
 ## BeanShellApiHandler
-BeanShellApiHandler splits the URL in the components <action>, and <resource>; the first element of <resource> is used to lookup the beanshell script, which will be:
+BeanShellApiHandler splits the URL in the components <application>, <action>, and <resource>; <application> and the first element of <resource> is used to lookup the beanshell script, which will be:
 
-`<webroot>/<resource[0]>.bsh`
+`<webroot>/<application>/<resource[0]>/<resource[0]>.bsh`
 
-Action and resrource are passed to the bean shell script in the script variable `rrequest` (as RRequest object); this also contains the JSON object passed in the request (if any).
+Action and resource are passed to the bean shell script in the script variable `rrequest` (as RRequest object); this also contains the JSON object passed in the request (if any).
 
 The return value shall be stored in a beanshell variable with the same name of the handler.
 
 ### EXAMPLE
 
-**/api/[SAVE|LOAD]/items/&lt;n&gt;**
+**/api/store/[SAVE|LOAD]/items/&lt;n&gt;**
 ***
 
     set = rrequest.resource[0];

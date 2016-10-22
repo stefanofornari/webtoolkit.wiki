@@ -24,9 +24,9 @@ The structure of the API is as follows:
 `/api/slideshow/store-if-empty/metadata/10/exif/creation-date`
 
 ## BeanShellApiHandler
-BeanShellApiHandler splits the URL in the components <application>, <action>, and <resource>; <application> and the first element of <resource> is used to lookup the beanshell script, which will be:
+BeanShellApiHandler splits the URL in the components `<application>`, `<action>`, and `<resource>`; `<application>` and the first element of `<resource>` is used to look-up the beanshell script, which will be:
 
-`<webroot>/<application>/<resource[0]>/<resource[0]>.bsh`
+`<webroot>/<application>/<resource[0]>/<action>.bsh`
 
 Application, action and resource are passed to the bean shell script in the script variable `rrequest` (as RRequest object); this also contains the JSON object passed in the request (if any).
 

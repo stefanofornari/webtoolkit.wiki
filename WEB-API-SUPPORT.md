@@ -37,19 +37,18 @@ The return value shall be stored in a beanshell variable with the same name of t
 **/api/store/[SAVE|LOAD]/items/&lt;n&gt;**
 ***
 
-`<webroot>/store/items/save.bsh:
+`<webroot>/store/items/save.bsh:`
 
- id = rrequest.resource[1];
- store(id, rrequest.body);
+    id = rrequest.resource[1];
+    store(id, rrequest.body);
+    
+    items = new JSONObject("{ 'rc': '200' }");
+    items.add("item", item);
 
- items = new JSONObject("{ 'rc': '200' }");
- items.add("item", item);
+`<webroot>/store/items/load.bsh:`
 
-<webroot>/store/items/load.bsh:
-
-  id = rrequest.resource[1];`
-  item = load(id);
-
-  items = new JSONObject("{ 'rc': '200' }");
-  items.add("item", item);
-`
+    id = rrequest.resource[1];`
+    item = load(id);
+    
+    items = new JSONObject("{ 'rc': '200' }");
+    items.add("item", item);

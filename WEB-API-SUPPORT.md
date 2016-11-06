@@ -26,8 +26,8 @@ The structure of the API is as follows:
 ## BeanShellApiHandler
 BeanShellApiHandler splits the URL in the components `<application>`, `<action>`, and `<resource>`, which are used to look-up the beanshell scripts to be executed; these will be:
 
-`<webroot>/<application>/<resource[0]>/<application>.bsh
-<webroot>/<application>/<resource[0]>/<action>.bsh`
+* <webroot>/<application>/<resource[0]>/<application>.bsh
+* <webroot>/<application>/<resource[0]>/<action>.bsh
 
 The application script (<application>.bsh) is optional and if available is executed before the action script (<action>.bsh).
 
